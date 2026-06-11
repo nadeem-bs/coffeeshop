@@ -1,66 +1,82 @@
 import Image from "next/image";
-import styles from "./page.module.css";
+import Navbar from "./components/Navbar/page";
+import styles from "./page.module.css"
+import Footer from "./components/Footer/page";
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.js file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <>
+
+      <main className={styles.mainPage}>
+
+        {/* Hero Section */}
+        <section className={styles.hero}>
+          <div className={styles.heroContent}>
+            <h3>☕ Best Coffee in Town</h3>
+
+            <h1>
+              Freshly Brewed <br />
+              Coffee Everyday
+            </h1>
+
+            <p>
+              Experience the perfect blend of aroma and taste.
+              Crafted from premium beans sourced from around the world.
+            </p>
+
+            <div className={styles.heroButtons}>
+              <button className={styles.exploreBtn}>
+                Explore Menu
+              </button>
+
+              <button className={styles.learnBtn}>
+                Learn More
+              </button>
+            </div>
+          </div>
+
+          <div className={styles.heroImage}></div>
+        </section>
+
+        {/* Popular Section */}
+        <section className={styles.specialSection}>
+          <h3>Our Special Picks</h3>
+          <h1>Popular Choices</h1>
+
+          <div className={styles.productGrid}>
+            <div className={styles.productCard}>
+              <img
+                src="https://images.unsplash.com/photo-1561882468-9110e03e0f78?auto=format&fit=crop&q=60&w=800"
+                alt="Latte"
+              />
+              <h2>Classic Latte</h2>
+              <p>Rich espresso with silky steamed milk.</p>
+              <span>$5.99</span>
+            </div>
+
+            <div className={styles.productCard}>
+              <img
+                src="https://images.unsplash.com/photo-1599398054066-846f28917f38?auto=format&fit=crop&q=80&w=1887"
+                alt="Cappuccino"
+              />
+              <h2>Cappuccino</h2>
+              <p>Perfect balance of coffee and foam.</p>
+              <span>$6.49</span>
+            </div>
+
+            <div className={styles.productCard}>
+              <img
+                src="https://images.unsplash.com/photo-1557006021-b85faa2bc5e2?auto=format&fit=crop&q=80&w=1887"
+                alt="Mocha"
+              />
+              <h2>Chocolate Mocha</h2>
+              <p>Premium coffee with rich chocolate flavor.</p>
+              <span>$7.49</span>
+            </div>
+          </div>
+        </section>
+
       </main>
-    </div>
+    </>
   );
 }

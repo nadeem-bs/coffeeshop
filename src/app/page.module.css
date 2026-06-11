@@ -1,142 +1,158 @@
-.page {
-  --background: #fafafa;
-  --foreground: #fff;
-
-  --text-primary: #000;
-  --text-secondary: #666;
-
-  --button-primary-hover: #383838;
-  --button-secondary-hover: #f2f2f2;
-  --button-secondary-border: #ebebeb;
-
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-geist-sans);
-  background-color: var(--background);
+.mainPage {
+  background: #f8f5f2;
+  min-height: 100vh;
 }
 
-.main {
+/* HERO SECTION */
+
+.hero {
   display: flex;
-  flex: 1;
-  width: 100%;
-  max-width: 800px;
-  flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  background-color: var(--foreground);
-  padding: 120px 60px;
+
+  padding: 80px 8%;
+  min-height: 85vh;
 }
 
-.intro {
+.heroContent {
+  width: 50%;
+}
+
+.heroContent h3 {
+  color: #8b5e3c;
+  font-size: 1.3rem;
+  margin-bottom: 15px;
+}
+
+.heroContent h1 {
+  font-size: 4rem;
+  color: #2d1e16;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.heroContent p {
+  color: #555;
+  font-size: 1.2rem;
+  line-height: 1.8;
+  max-width: 600px;
+}
+
+.heroButtons {
+  margin-top: 30px;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  gap: 24px;
+  gap: 20px;
 }
 
-.intro h1 {
-  max-width: 320px;
-  font-size: 40px;
-  font-weight: 600;
-  line-height: 48px;
-  letter-spacing: -2.4px;
-  text-wrap: balance;
-  color: var(--text-primary);
+.exploreBtn {
+  padding: 15px 35px;
+  border: none;
+  border-radius: 50px;
+
+  background: #6f4e37;
+  color: white;
+
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
 }
 
-.intro p {
-  max-width: 440px;
-  font-size: 18px;
-  line-height: 32px;
-  text-wrap: balance;
-  color: var(--text-secondary);
+.exploreBtn:hover {
+  background: #4d3425;
 }
 
-.intro a {
-  font-weight: 500;
-  color: var(--text-primary);
+.learnBtn {
+  padding: 15px 35px;
+  border-radius: 50px;
+  border: 2px solid #6f4e37;
+
+  background: transparent;
+  color: #6f4e37;
+
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
 }
 
-.ctas {
-  display: flex;
-  flex-direction: row;
-  width: 100%;
-  max-width: 440px;
-  gap: 16px;
-  font-size: 14px;
+.learnBtn:hover {
+  background: #6f4e37;
+  color: white;
 }
 
-.ctas a {
+.heroImage {
+  width: 45%;
+  height: 650px;
+
+  border-radius: 25px;
+
+  background-image: url("https://images.unsplash.com/photo-1509042239860-f550ce710b93");
+  background-size: cover;
+  background-position: center;
+
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* SPECIAL PICKS */
+
+.specialSection {
+  padding: 100px 8%;
+  text-align: center;
+}
+
+.specialSection h3 {
+  color: #8b5e3c;
+  margin-bottom: 10px;
+}
+
+.specialSection h1 {
+  font-size: 3rem;
+  margin-bottom: 60px;
+  color: #2d1e16;
+}
+
+.productGrid {
   display: flex;
   justify-content: center;
-  align-items: center;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 128px;
-  border: 1px solid transparent;
-  transition: 0.2s;
-  cursor: pointer;
-  width: fit-content;
-  font-weight: 500;
+  gap: 35px;
+  flex-wrap: wrap;
 }
 
-a.primary {
-  background: var(--text-primary);
-  color: var(--background);
-  gap: 8px;
+.productCard {
+  width: 350px;
+
+  background: white;
+  border-radius: 20px;
+
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+
+  transition: 0.1s;
 }
 
-a.secondary {
-  border-color: var(--button-secondary-border);
+.productCard:hover {
+  transform: translateY(-10px);
 }
 
-/* Enable hover only on non-touch devices */
-@media (hover: hover) and (pointer: fine) {
-  a.primary:hover {
-    background: var(--button-primary-hover);
-    border-color: transparent;
-  }
-
-  a.secondary:hover {
-    background: var(--button-secondary-hover);
-    border-color: transparent;
-  }
+.productCard img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
 }
 
-@media (max-width: 600px) {
-  .main {
-    padding: 48px 24px;
-  }
-
-  .intro {
-    gap: 16px;
-  }
-
-  .intro h1 {
-    font-size: 32px;
-    line-height: 40px;
-    letter-spacing: -1.92px;
-  }
+.productCard h2 {
+  margin-top: 20px;
+  color: #2d1e16;
 }
 
-@media (prefers-color-scheme: dark) {
-  .logo {
-    filter: invert();
-  }
+.productCard p {
+  padding: 15px 20px;
+  color: #666;
+}
 
-  .page {
-    --background: #000;
-    --foreground: #000;
-
-    --text-primary: #ededed;
-    --text-secondary: #999;
-
-    --button-primary-hover: #ccc;
-    --button-secondary-hover: #1a1a1a;
-    --button-secondary-border: #1a1a1a;
-  }
+.productCard span {
+  display: block;
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #6f4e37;
+  padding-bottom: 25px;
 }
